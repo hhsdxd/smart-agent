@@ -1,0 +1,41 @@
+server:
+  port: 8083
+
+spring:
+  application:
+    name: smart-agent
+  # H2 内存数据库（Tool演示用）
+  datasource:
+    url: jdbc:h2:mem:agentdb;DB_CLOSE_DELAY=-1
+    driver-class-name: org.h2.Driver
+    username: sa
+    password:
+  h2:
+    console:
+      enabled: true
+      path: /h2-console
+  # 默认不加载Redis（开发时无需外部依赖）
+  autoconfigure:
+    exclude:
+      - org.springframework.boot.autoconfigure.data.redis.RedisAutoConfiguration
+      - org.springframework.boot.autoconfigure.data.redis.RedisRepositoriesAutoConfiguration
+
+# ── LLM配置（OpenAI兼容协议） ──
+langchain4j:
+  open-ai:
+    chat-model:
+      base-url: ${LLM_BASE_URL:https://dashscope.aliyuncs.com/compatible-mode/v1}
+      api-key: ${LLM_API_KEY:your-api-key-here}
+      model-name: ${LLM_MODEL:qwen-turbo}
+      temperature: 0.7
+      max-tokens: 2048
+      timeout: 60s
+      log-requests: true
+      log-responses: true
+    streaming-chat-model:
+      base-url: ${LLM_BASE_URL:https://dashscope.aliyuncs.com/compatible-mode/v1}
+      api-key: ${LLM_API_KEY:your-api-key-here}
+      model-name: ${LLM_MODEL:qwen-turbo}
+      temperature: 0.7
+      max-tokens: 2048
+      timeout: 120s

@@ -1,0 +1,29 @@
+version: "3.8"
+
+services:
+  redis:
+    image: redis:7-alpine
+    container_name: agent-redis
+    ports:
+      - "6379:6379"
+    restart: unless-stopped
+    volumes:
+      - redis-data:/data
+
+  app:
+    build: .
+    container_name: smart-agent
+    ports:
+      - "8083:8083"
+    environment:
+      - LLM_API_KEY=${LLM_API_KEY}
+      - LLM_MODEL=${LLM_MODEL:-qwen-turbo}
+      - LLM_BASE_URL=${LLM_BASE_URL:-https://dashscope.aliyuncs.com/compatible-mode/v1}
+      - REDIS_HOST=redis
+      - SPRING_PROFILES_ACTIVE=redis
+    depends_on:
+      - redis
+    restart: unless-stopped
+
+volumes:
+  redis-data:

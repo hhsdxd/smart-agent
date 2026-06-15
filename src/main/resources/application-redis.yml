@@ -1,0 +1,9 @@
+# Redis 配置（生产/Docker部署时激活：--spring.profiles.active=redis）
+spring:
+  autoconfigure:
+    exclude: []  # 重新启用Redis自动配置
+  data:
+    redis:
+      host: ${REDIS_HOST:localhost}
+      port: 6379
+      timeout: 3000ms

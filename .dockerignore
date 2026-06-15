@@ -1,0 +1,9 @@
+target/
+frontend/
+.git/
+*.md
+.env
+.env.example
+.idea/
+*.iml
+node_modules/
